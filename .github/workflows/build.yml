@@ -48,3 +48,11 @@ jobs:
 
       - name: Push Docker image
         run: docker push jyotikukreja1986/cicd-demo-app:latest
+
+      - name: Trigger API automation repository
+        run: |
+          curl -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${{ secrets.AUTOMATION_TOKEN }}" \
+            https://api.github.com/repos/Automationrepo1/ci-cd-automation/dispatches \
+            -d '{"event_type":"run_api_tests"}'
