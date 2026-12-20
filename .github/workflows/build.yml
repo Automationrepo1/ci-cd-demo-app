@@ -1,4 +1,5 @@
 
+
 name: CI Build Pipeline
 
 on:
@@ -27,3 +28,20 @@ jobs:
 
       - name: Build and run tests
         run: mvn clean test
+
+  docker-build:
+    name: Build Docker Image
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t cicd-demo-app:latest .
+
+      - name: List Docker images
+        run: docker images
+
+
