@@ -44,7 +44,7 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Build Docker image
-        run: docker build -t YOUR_DOCKERHUB_USERNAME/cicd-demo-app:latest .
+        run: docker build -t jyotikukreja1986/cicd-demo-app:latest .
 
       - name: Push Docker image
-        run: docker push YOUR_DOCKERHUB_USERNAME/cicd-demo-app:latest
+        run: docker push jyotikukreja1986/cicd-demo-app:latest
