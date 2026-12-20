@@ -1,0 +1,42 @@
+
+name: API Automation Tests
+
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [run_api_tests]
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pull application image
+        run: docker pull jyotikukreja1986/cicd-demo-app:latest
+
+      - name: Start application
+        run: |
+          docker run -d \
+            --name cicd-demo-app \
+            -p 8080:8080 \
+            jyotikukreja1986/cicd-demo-app:latest
+
+      - name: Wait for application
+        run: |
+          for i in {1..30}; do
+            if curl -fsS http://localhost:8080/api/products; then
+              echo "Application is ready"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Application failed to start"
+          docker logs cicd-demo-app
+          exit 1
+
+      - name: Run API test
+        run: |
+          response=$(curl -fsS http://localhost:8080/api/products)
+          echo "$response"
+          echo "$response" | grep -q "Laptop"
+          echo "API test passed!"
