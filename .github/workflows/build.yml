@@ -18,11 +18,8 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@v4
 
-      - name: Display repository information
-        run: |
-          echo "Repository: $GITHUB_REPOSITORY"
-          echo "Branch: $GITHUB_REF_NAME"
-          echo "CI pipeline started successfully"
+      - name: Make shell script executable
+        run: chmod +x scripts/hello.sh
 
-      - name: List project files
-        run: ls -la
+      - name: Execute shell script
+        run: ./scripts/hello.sh
