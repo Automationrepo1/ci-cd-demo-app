@@ -9,6 +9,10 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+  id-token: write
+
 jobs:
   build:
     name: Maven Build and Test
@@ -46,8 +50,27 @@ jobs:
       - name: Build Docker image
         run: docker build -t jyotikukreja1986/cicd-demo-app:latest .
 
-      - name: Push Docker image
+      - name: Push Docker image to Docker Hub
         run: docker push jyotikukreja1986/cicd-demo-app:latest
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: eu-north-1
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push Docker image to ECR
+        env:
+          ECR_REGISTRY: 974352290892.dkr.ecr.eu-north-1.amazonaws.com
+          ECR_REPOSITORY: cicd-demo-app
+          IMAGE_TAG: latest
+        run: |
+          docker tag jyotikukreja1986/cicd-demo-app:latest $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
+          docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
 
       - name: Trigger API automation repository
         run: |
