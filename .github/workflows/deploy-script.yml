@@ -1,0 +1,23 @@
+
+name: Shell Script Practice
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/deploy.sh'
+      - '.github/workflows/deploy-script.yml'
+
+jobs:
+  run-shell-script:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Make script executable
+        run: chmod +x scripts/deploy.sh
+
+      - name: Execute deployment script
+        run: ./scripts/deploy.sh
